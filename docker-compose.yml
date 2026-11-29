@@ -1,0 +1,9 @@
+services:
+  san-pogo-hub:
+    image: nginx:alpine
+    container_name: san-pogo-hub
+    ports:
+      - "8083:80"
+    volumes:
+      - ./:/usr/share/nginx/html:ro
+    restart: unless-stopped
