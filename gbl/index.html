@@ -17,13 +17,13 @@
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="../"><i data-ball></i><div>San<span>Hub</span></div></a>
-  <nav aria-label="Principal"><a href="../#guias">Guias</a><a href="../#hoje">Hoje</a><a href="../#apps">Apps</a></nav>
+  <nav aria-label="Principal"><a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Início</a><a href="../#guias" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg>Guias</a><a href="../hoje/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Hoje</a></nav>
 </div></header>
-<main><div class="wrap">
-<h1>Quantas vitórias faltam para subir de rank?</h1>
-<p class="lead">Até ao rank 20 há ranks que pedem vitórias e ranks que só pedem batalhas feitas, mesmo que as percas.</p>
+<main style="--c:#f87171"><div class="wrap">
+<header class="hero"><div><h1>Quantas vitórias faltam para subir de rank?</h1>
+<p class="lead">Até ao rank 20 há ranks que pedem vitórias e ranks que só pedem batalhas feitas, mesmo que as percas.</p></div><img src="../img/448.webp" alt=""></header>
 
-<div class="calc">
+<div class="calc" data-tab="Calcular">
   <div class="fields">
     <div class="pair">
       <label>Estou no rank<select id="from"></select></label>
@@ -36,25 +36,25 @@
   <div class="result" aria-live="polite" id="result"></div>
 </div>
 
-<section>
+<section data-tab="Ranks">
   <h2>O que pede cada rank</h2>
   <div class="scroll"><table><thead><tr><th>Para chegar ao</th><th>Precisas de</th><th>Vitórias desde o rank 1</th></tr></thead><tbody id="ranks"></tbody></table></div>
   <p class="note" id="source"></p>
 </section>
 
-<section id="tiersBox">
+<section data-tab="Rank 20+" id="tiersBox">
   <h2>Depois do rank 20</h2>
   <p>Aqui deixa de haver contas de vitórias. O jogo mostra-te um rating que sobe quando ganhas e desce quando perdes, e os ranks seguintes dependem dele. Depois de chegares a um rank, já não o perdes até ao fim da temporada.</p>
   <div class="scroll" style="margin-top:1rem"><table><thead><tr><th>Rank</th><th>Rating</th></tr></thead><tbody id="tiers"></tbody></table></div>
 </section>
 
-<section id="seasonBox" hidden>
+<section data-tab="Ligas" id="seasonBox" data-empty>
   <h2>Ligas desta temporada</h2>
   <div class="scroll"><table class="left"><thead><tr><th>Semana</th><th>Ligas</th></tr></thead><tbody id="weeks"></tbody></table></div>
   <p class="note">As ligas mudam às 21:00 de Portugal continental.</p>
 </section>
 
-<section class="prose">
+<section data-tab="Ranks" class="prose">
   <h2>Bom saber</h2>
   <ul>
     <li>Um set são 5 batalhas e podes fazer <strong>5 sets por dia</strong>. Em alguns dias especiais o limite sobe.</li>
@@ -113,12 +113,12 @@ loadGbl().then(g => {
   let total = 0;
   $('#ranks').innerHTML = g.steps.map(s => { total += s.win ? s.n : 0; return `<tr data-r="${s.rank}"><th>Rank ${s.rank}</th><td>${pt(s)}</td><td>${total}</td></tr>`; }).join('');
   $('#tiers').innerHTML = g.tiers.map(t => `<tr><th>${esc(t.name)}</th><td><strong>${num(t.rating)}</strong></td></tr>`).join('');
-  $('#tiersBox').hidden = !g.tiers.length;
+  setEmpty('#tiersBox', !g.tiers.length);
   $('#source').textContent = g.live ? `Dados da temporada ${g.season.season}, atualizados automaticamente.` : 'Não deu para carregar a temporada atual. Estes são os valores da temporada 29.';
   if (g.live && (g.season.formats || []).length) {
     const now = new Date(), at = d => new Date(d + 'T21:00:00Z');
     $('#weeks').innerHTML = g.season.formats.filter(f => at(f.end) > now).map(f => `<tr class="${at(f.start) <= now ? 'on' : ''}"><th>${shortDay(at(f.start))} a ${shortDay(at(f.end))}</th><td>${f.leagues.map(esc).join('<br>')}</td></tr>`).join('');
-    $('#seasonBox').hidden = !$('#weeks').innerHTML;
+    setEmpty('#seasonBox', !$('#weeks').innerHTML);
   }
   ['from', 'to', 'done', 'rate', 'sets'].forEach(id => $('#' + id).addEventListener('input', () => { if (id === 'from') $('#done').value = 0; update(); }));
   update();

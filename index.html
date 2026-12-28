@@ -17,86 +17,53 @@
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="./"><i data-ball></i><div>San<span>Hub</span></div></a>
-  <nav aria-label="Principal"><a href="#guias">Guias</a><a href="#hoje">Hoje</a><a href="#apps">Apps</a></nav>
+  <nav aria-label="Principal"><a href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Início</a><a href="#guias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg>Guias</a><a href="hoje/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Hoje</a></nav>
 </div></header>
 <main><div class="wrap">
-<div id="guias">
-  <h1>As contas do Pokémon GO, já feitas</h1>
-  <p class="lead">A resposta rápida está aqui. Abre o guia para fazeres as contas com os teus números.</p>
-  <div class="answers" id="answers"></div>
-</div>
-
-<section id="hoje">
-  <h2>Hoje no jogo</h2>
-  <div class="today">
-    <div>
-      <h3>A decorrer</h3>
-      <ul class="rows" id="now"><li class="state">A carregar…</li></ul>
-      <h3>A seguir</h3>
-      <ul class="rows" id="next"><li class="state">A carregar…</li></ul>
-      <p class="note"><a href="https://san-pogodex.vercel.app/events-infographic.html">Ver a semana toda numa imagem</a></p>
-    </div>
-    <div>
-      <h3>Nas raids</h3>
-      <div class="boss-list" id="bosses"><p class="state">A carregar…</p></div>
-      <h3>Códigos ativos</h3>
-      <div id="codes"><p class="state">A carregar…</p></div>
-    </div>
-  </div>
-</section>
+<h1 class="sr">SanHub, guias e ferramentas de Pokémon GO</h1>
 
 <section id="apps">
   <h2>Apps</h2>
-  <div class="apps">
-    <a href="https://san-pogodex.vercel.app/" style="--c:var(--gold)"><i data-ball></i><b>San<span>Dex</span></b><p>Marca o que já apanhaste e vê o que te falta nas raids, ovos e eventos.</p></a>
-    <a href="https://san-pogofriends.vercel.app/" style="--c:var(--blue)"><i data-ball></i><b>San<span>Friends</span></b><p>Encontra treinadores da comunidade e adiciona-os pelo QR code.</p></a>
-    <a href="coin-bag/" style="--c:var(--green-text)"><i data-ball></i><b>PoGo <span>Coin Bag</span></b><p>Apanha Gimmighoul todos os dias sem teres uma Switch.</p></a>
+  <div class="grid">
+    <a class="app" href="https://san-pogodex.vercel.app/" style="--c:#f5a623"><div><b>SanDex</b><p>A tua Pokédex: o que tens e o que te falta</p></div><img src="img/479.webp" alt=""></a>
+    <a class="app" href="https://san-pogofriends.vercel.app/" style="--c:#38bdf8"><div><b>SanFriends</b><p>Adiciona treinadores pelo QR code</p></div><img src="img/311.webp" alt=""></a>
+    <a class="app" href="coin-bag/" style="--c:#34d399"><div><b>Coin Bag</b><p>Gimmighoul todos os dias, sem Switch</p></div><img src="img/999.webp" alt=""></a>
   </div>
 </section>
 
+<section id="hoje">
+  <h2>Hoje no jogo</h2>
+  <div class="grid now">
+    <a class="tile" href="hoje/#raids"><img id="raidImg" src="img/150.webp" alt=""><div><small>Raids</small><b id="raidNow">Ver os bosses</b></div></a>
+    <a class="tile" href="hoje/#eventos"><img src="img/385.webp" alt=""><div><small>Eventos</small><b id="eventNow">Ver o calendário</b></div></a>
+    <a class="tile" href="hoje/#codigos"><img src="img/225.webp" alt=""><div><small>Códigos</small><b id="codeNow">Ver os códigos</b></div></a>
+  </div>
+</section>
+
+<section id="guias">
+  <h2>Guias</h2>
+  <div class="grid" id="guides"></div>
+</section>
 </div></main>
 <footer><div class="wrap"><p>Feito por @LazySan para a comunidade. Página de fãs, sem ligação à Niantic, à Scopely ou à The Pokémon Company.</p></div></footer>
 <script src="hub.js"></script>
 <script>
-const drawAnswers = () => {
-  $('#answers').innerHTML = GUIDES.map(g => `<a href="${g.id}/"><div><b>${g.name}</b><small>${esc(g.q)}</small></div><div class="n">${esc(g.n)}<i>${esc(g.unit)}</i></div></a>`).join('');
-};
-const guide = id => GUIDES.find(g => g.id === id);
-drawAnswers();
-
-loadGbl().then(({ steps }) => { guide('gbl').n = num(sumWins(steps)); drawAnswers(); });
-
-const fail = sel => { $(sel).innerHTML = '<p class="state">Não deu para carregar. Tenta outra vez daqui a pouco.</p>'; };
-
-gameData('events').then(all => {
-  const now = new Date();
-  // Raids e GBL têm guia próprio; passes e pesquisas longas só enchiam a lista
-  const skip = ['raid-battles', 'go-battle-league', 'season', 'go-pass', 'research', 'timed-research'];
-  const list = all.filter(e => e.start && e.end && !skip.includes(e.eventType)).map(e => ({ t: e.title, s: date(e.start), e: date(e.end) }));
-  const on = list.filter(e => e.s <= now && e.e > now).sort((a, b) => a.e - b.e).slice(0, 5);
-  const next = list.filter(e => e.s > now).sort((a, b) => a.s - b.s).slice(0, 5);
-  const today = d => d.toDateString() === now.toDateString();
-  const until = d => today(d) ? `até às ${hour(d)}` : `até ${day(d)}`;
-  const when = e => `${today(e.s) ? 'hoje' : day(e.s)}, ${hour(e.s)}${e.s.toDateString() === e.e.toDateString() ? `–${hour(e.e)}` : ''}`;
-  const rows = (l, f, none) => l.length ? l.map(e => `<li><span>${esc(e.t)}</span><time>${f(e)}</time></li>`).join('') : `<li class="state">${none}</li>`;
-  $('#now').innerHTML = rows(on, e => until(e.e), 'Nenhum evento a decorrer agora.');
-  $('#next').innerHTML = rows(next, when, 'Ainda não há eventos anunciados.');
-}).catch(() => { fail('#now'); $('#next').innerHTML = ''; });
+$('#guides').innerHTML = CATEGORIES.map(c => `<div class="cat" style="--c:${c.color}"><h3>${c.name}</h3>${GUIDES.filter(g => g.cat === c.id).map(g => `<a href="${g.id}/"><img src="img/${g.art}.webp" alt=""><div><b>${g.name}</b><small>${g.q}</small></div></a>`).join('')}</div>`).join('');
 
 gameData('raids').then(d => {
-  const top = activeRaids(d).filter(b => /5-Star|Mega|Primal|Elite/.test(b.tier));
-  $('#bosses').innerHTML = top.length ? top.map(b => `<div class="boss"><img src="${esc(b.image)}" alt="" loading="lazy"><div><b>${esc(bossName(b.name))}</b><small>${tierName(b.tier)}, 100% com ${b.combatPower.normal.max} CP</small></div></div>`).join('') : '<p class="state">Sem raids de 5 estrelas ou Mega neste momento.</p>';
-  const star = top.find(b => /^5-Star/.test(b.tier)) || top[0];
-  if (star) { Object.assign(guide('raids'), { q: `CP do 100% de ${bossName(star.name)}`, n: num(star.combatPower.normal.max), unit: 'CP' }); drawAnswers(); }
-}).catch(() => fail('#bosses'));
-
+  const l = activeRaids(d).filter(b => /^5-Star|Mega|Primal/.test(b.tier)), star = l.find(b => /^5-Star/.test(b.tier)) || l[0];
+  if (!star) return;
+  $('#raidNow').textContent = l.map(b => bossName(b.name)).slice(0, 2).join(' e ');
+  $('#raidImg').src = star.image;
+}).catch(() => {});
+gameData('events').then(all => {
+  const { on, next } = splitEvents(all), e = on[0] || next[0];
+  if (e) $('#eventNow').textContent = e.t;
+}).catch(() => {});
 gameData('promoCodes').then(all => {
-  const on = all.filter(c => c.status === 'Active');
-  $('#codes').innerHTML = on.length ? on.map(c => {
-    const d = new Date(String(c.expires).replace(/^Expires:\s*/, '').replace(/ at .*/, ''));
-    return `<div class="code"><div><b>${esc((c.rewards || []).join(', ') || c.title)}</b><small>${isNaN(d) ? 'Sem data de fim' : 'Até ' + longDay(d)}</small></div><a class="btn" href="https://store.pokemongo.com/offer-redemption?passcode=${encodeURIComponent(c.code)}" target="_blank" rel="noopener">Resgatar</a></div>`;
-  }).join('') : '<p class="state">Não há códigos ativos.</p>';
-}).catch(() => fail('#codes'));
+  const n = all.filter(c => c.status === 'Active').length;
+  $('#codeNow').textContent = n ? plural(n, 'código ativo', 'códigos ativos') : 'Nenhum ativo';
+}).catch(() => {});
 </script>
 </body>
 </html>

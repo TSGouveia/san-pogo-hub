@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-PT" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hoje no Pokémon GO: raids, eventos e códigos</title>
+<meta name="description" content="Os bosses de hoje, os eventos a decorrer e os códigos que ainda dá para resgatar.">
+<meta property="og:title" content="Hoje no Pokémon GO: raids, eventos e códigos">
+<meta property="og:description" content="Os bosses de hoje, os eventos a decorrer e os códigos que ainda dá para resgatar.">
+<meta name="theme-color" content="#0a1120">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23111b2e' stroke='%2310b981' stroke-width='8'/%3E%3Cpath d='M4 50 H96' stroke='%2310b981' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='18' fill='%23111b2e' stroke='%2310b981' stroke-width='8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../hub.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../"><i data-ball></i><div>San<span>Hub</span></div></a>
+  <nav aria-label="Principal"><a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Início</a><a href="../#guias"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg>Guias</a><a href="../hoje/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Hoje</a></nav>
+</div></header>
+<main><div class="wrap">
+<h1>Hoje no jogo</h1>
+<div class="cols">
+  <section class="panel" data-tab="Raids"><h2>Raids</h2>
+    <div id="bosses"><p class="state">A carregar…</p></div>
+    <a class="btn wide" href="../raids/">Todas as raids e CP dos 100%</a>
+  </section>
+  <section class="panel" data-tab="Eventos"><h2>Eventos</h2>
+    <h3>A decorrer</h3><ul class="rows" id="now"><li class="state">A carregar…</li></ul>
+    <h3>A seguir</h3><ul class="rows" id="next"></ul>
+    <a class="btn wide" href="https://san-pogodex.vercel.app/events-infographic.html">Semana toda numa imagem</a>
+  </section>
+  <section class="panel" data-tab="Códigos"><h2>Códigos</h2>
+    <div id="codes"><p class="state">A carregar…</p></div>
+  </section>
+</div>
+</div></main>
+<footer><div class="wrap"><p>Feito por @LazySan para a comunidade. Página de fãs, sem ligação à Niantic, à Scopely ou à The Pokémon Company.</p></div></footer>
+<script src="../hub.js"></script>
+<script>
+const fail = sel => { $(sel).innerHTML = '<p class="state">Não deu para carregar. Tenta outra vez daqui a pouco.</p>'; };
+
+gameData('events').then(all => {
+  const { on, next, now } = splitEvents(all);
+  const today = d => d.toDateString() === now.toDateString();
+  const until = d => today(d) ? `até às ${hour(d)}` : `até ${day(d)}`;
+  const when = e => `${today(e.s) ? 'hoje' : day(e.s)}, ${hour(e.s)}${e.s.toDateString() === e.e.toDateString() ? `–${hour(e.e)}` : ''}`;
+  const rows = (l, f, none) => l.length ? l.map(e => `<li><span>${esc(e.t)}</span><time>${f(e)}</time></li>`).join('') : `<li class="state">${none}</li>`;
+  $('#now').innerHTML = rows(on, e => until(e.e), 'Nenhum evento a decorrer agora.');
+  $('#next').innerHTML = rows(next, when, 'Ainda não há eventos anunciados.');
+}).catch(() => { fail('#now'); $('#next').innerHTML = ''; });
+
+gameData('raids').then(d => {
+  const top = activeRaids(d).filter(b => /5-Star|Mega|Primal|Elite/.test(b.tier));
+  $('#bosses').innerHTML = top.length ? top.map(b => `<div class="boss"><img src="${esc(b.image)}" alt="" loading="lazy"><div><b>${esc(bossName(b.name))}</b><small>${tierName(b.tier)}</small></div><div class="cp">${b.combatPower.normal.max}<small>CP 100%</small></div></div>`).join('') : '<p class="state">Sem raids de 5 estrelas ou Mega neste momento.</p>';
+}).catch(() => fail('#bosses'));
+
+gameData('promoCodes').then(all => {
+  const on = all.filter(c => c.status === 'Active');
+  $('#codes').innerHTML = on.length ? on.map(c => {
+    const d = new Date(String(c.expires).replace(/^Expires:\s*/, '').replace(/ at .*/, ''));
+    return `<div class="code"><div><b>${esc((c.rewards || []).join(', ') || c.title)}</b><small>${isNaN(d) ? 'Sem data de fim' : 'Até ' + longDay(d)}</small></div><a class="btn" href="https://store.pokemongo.com/offer-redemption?passcode=${encodeURIComponent(c.code)}" target="_blank" rel="noopener">Resgatar</a></div>`;
+  }).join('') : '<p class="state">Não há códigos ativos.</p>';
+}).catch(() => fail('#codes'));
+</script>
+</body>
+</html>

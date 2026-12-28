@@ -2,14 +2,19 @@
 // Os dados (raids, eventos, GBL, códigos) vêm do branch "data" do san-pogodex, que se atualiza sozinho.
 const ROOT = document.documentElement.dataset.root || '';
 
+const CATEGORIES = [
+  { id: 'batalha', name: 'Batalhas', color: '#f87171' },
+  { id: 'treinador', name: 'Treinador', color: '#a78bfa' },
+  { id: 'amigos', name: 'Amigos', color: '#f472b6' },
+];
 const GUIDES = [
-  { id: 'gbl', name: 'Ranks da GBL', q: 'Vitórias do rank 1 ao 20', n: '75', unit: 'vitórias' },
-  { id: 'raids', name: 'Raids de agora', q: 'CP do 100% e quantos treinadores levar', n: '100%', unit: 'IV' },
-  { id: 'niveis', name: 'Subir de nível', q: 'XP total até ao nível 80', n: '203,4', unit: 'milhões de XP' },
-  { id: 'amizade', name: 'Amizade', q: 'Até Best Friends, a interagir todos os dias', n: '90', unit: 'dias' },
-  { id: 'trocas', name: 'Trocas e Lucky', q: 'Shiny que te falta, com um Best Friend', n: '40 000', unit: 'de Stardust' },
-  { id: 'megas', name: 'Megas', q: 'Megaevoluções até ao Max Level', n: '30', unit: 'vezes' },
-  { id: 'tipos', name: 'Tipos', q: 'Dano contra uma dupla fraqueza', n: '×2,56', unit: 'de dano' },
+  { id: 'gbl', cat: 'batalha', art: 448, name: 'Ranks da GBL', q: 'Vitórias que faltam para subir' },
+  { id: 'raids', cat: 'batalha', art: 150, name: 'Raids', q: 'CP dos 100% e pessoas a levar' },
+  { id: 'tipos', cat: 'batalha', art: 133, name: 'Tipos', q: 'Fraquezas e clima' },
+  { id: 'niveis', cat: 'treinador', art: 242, name: 'Níveis', q: 'XP e tarefas até ao 80' },
+  { id: 'megas', cat: 'treinador', art: 10034, name: 'Megas', q: 'Energia, descanso e bónus' },
+  { id: 'amizade', cat: 'amigos', art: 175, name: 'Amizade', q: 'Dias até Best Friends' },
+  { id: 'trocas', cat: 'amigos', art: 93, name: 'Trocas e Lucky', q: 'Custo em Stardust e IV' },
 ];
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -73,10 +78,50 @@ const activeRaids = d => (d.current || [])
   .filter(b => (!b.startDate || date(b.startDate) <= new Date()) && (!b.endDate || date(b.endDate) > new Date()))
   .sort((a, b) => tierOrder(a.tier) - tierOrder(b.tier) || a.name.localeCompare(b.name));
 
+// ---------- Eventos ----------
+// Raids e GBL têm guia próprio; passes e pesquisas longas só enchiam a lista
+function splitEvents(all) {
+  const now = new Date(), skip = ['raid-battles', 'go-battle-league', 'season', 'go-pass', 'research', 'timed-research'];
+  const list = all.filter(e => e.start && e.end && !skip.includes(e.eventType)).map(e => ({ t: e.title, s: date(e.start), e: date(e.end) }));
+  return { now, on: list.filter(e => e.s <= now && e.e > now).sort((a, b) => a.e - b.e).slice(0, 5), next: list.filter(e => e.s > now).sort((a, b) => a.s - b.s).slice(0, 5) };
+}
+
+// ---------- Separadores ----------
+// Cada bloco com data-tab="Nome" fica no separador com esse nome; #nome no link abre-o diretamente.
+const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+let openTab = null;
+function makeTabs() {
+  const blocks = [...document.querySelectorAll('main [data-tab]')];
+  if (!blocks.length) return;
+  const names = [...new Set(blocks.filter(b => !('empty' in b.dataset)).map(b => b.dataset.tab))];
+  let bar = $('.tabs');
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.className = 'tabs';
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', 'Secções');
+    const first = blocks[0].closest('#list, .cols') || blocks[0];
+    first.before(bar);
+    bar.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (b) { openTab = b.textContent; history.replaceState(null, '', '#' + slug(openTab)); makeTabs(); }
+    });
+    addEventListener('hashchange', () => { openTab = null; makeTabs(); });
+  }
+  if (!names.includes(openTab)) openTab = names.find(n => slug(n) === location.hash.slice(1)) || null;
+  const current = openTab || names[0];
+  if (bar.dataset.names !== names.join()) { bar.dataset.names = names.join(); bar.innerHTML = names.map(n => `<button type="button">${esc(n)}</button>`).join(''); }
+  [...bar.children].forEach(b => b.setAttribute('aria-pressed', b.textContent === current));
+  blocks.forEach(b => { b.hidden = 'empty' in b.dataset || b.dataset.tab !== current; });
+}
+function setEmpty(sel, empty) { $(sel).toggleAttribute('data-empty', empty); makeTabs(); }
+
 // ---------- Peças comuns ----------
 const ball = '<svg class="ball" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="8"/><path d="M5 50H95" stroke="currentColor" stroke-width="8"/><circle cx="50" cy="50" r="17" fill="#0a1120" stroke="currentColor" stroke-width="8"/></svg>';
 document.querySelectorAll('[data-ball]').forEach(el => { el.outerHTML = ball; });
 
 const more = $('#more');
 if (more) more.innerHTML = GUIDES.filter(g => g.id !== more.dataset.here)
-  .map(g => `<a class="btn" href="${ROOT}${g.id}/">${g.name}</a>`).join('');
+  .map(g => `<a href="${ROOT}${g.id}/"><img src="${ROOT}img/${g.art}.webp" alt="">${g.name}</a>`).join('');
+
+makeTabs();

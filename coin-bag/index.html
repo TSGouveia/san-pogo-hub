@@ -17,12 +17,12 @@
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="../"><i data-ball></i><div>San<span>Hub</span></div></a>
-  <nav aria-label="Principal"><a href="../#guias">Guias</a><a href="../#hoje">Hoje</a><a href="../#apps">Apps</a></nav>
+  <nav aria-label="Principal"><a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Início</a><a href="../#guias" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg>Guias</a><a href="../hoje/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Hoje</a></nav>
 </div></header>
-<main><div class="wrap">
-<h1>Gimmighoul todos os dias, sem Switch</h1>
-<p class="lead">O Coin Bag costuma precisar de uma Nintendo Switch com Scarlet ou Violet. Com o PoGo Coin Bag, um PC, outro telemóvel, um relógio ou um ESP32 faz esse papel.</p>
-<section class="prose">
+<main style="--c:#34d399"><div class="wrap">
+<header class="hero"><div><h1>Gimmighoul todos os dias, sem Switch</h1>
+<p class="lead">O Coin Bag costuma precisar de uma Nintendo Switch com Scarlet ou Violet. Com o PoGo Coin Bag, um PC, outro telemóvel, um relógio ou um ESP32 faz esse papel.</p></div><img src="../img/999.webp" alt=""></header>
+<section data-tab="Prémios" class="prose">
   <h2>O que ganhas</h2>
   <ul>
     <li>Um incenso de 30 minutos que atrai <strong>Gimmighoul</strong>.</li>
@@ -30,7 +30,7 @@
     <li>Um <strong>Golden Lure Module</strong> por cada 5 postais enviados.</li>
   </ul>
 </section>
-<section>
+<section data-tab="Aparelho">
   <h2>1. Escolhe o aparelho</h2>
   <div>
     <div class="code"><div><b>Browser no PC ou Mac</b><small>Bluetooth e Chrome, Edge ou Opera. Não instalas nada.</small></div><a class="btn main" href="https://na-ji.github.io/pokemon-go-coin-bag/">Abrir</a></div>
@@ -40,7 +40,7 @@
     <div class="code"><div><b>ESP32</b><small>Uma placa ESP32 e o Arduino IDE para a programar</small></div><a class="btn" href="https://github.com/TSGouveia/PoGo-Coin-Bag/releases/download/esp32-v1.0.0/esp32_pogo_coin_bag.zip">Descarregar</a></div>
   </div>
 </section>
-<section class="prose">
+<section data-tab="Ligar" class="prose">
   <h2>2. Liga o jogo ao aparelho (só na primeira vez)</h2>
   <ol>
     <li>No Pokémon GO, abre a Poké Ball e entra em <strong>Settings</strong>.</li>
@@ -49,7 +49,7 @@
     <li>No aparelho, carrega em <strong>Connect</strong> (na app de Windows chama-se <strong>Conectar e Receber</strong>). O ESP32 liga-se sozinho.</li>
   </ol>
 </section>
-<section class="prose">
+<section data-tab="Postal" class="prose">
   <h2>3. Envia um postal por dia</h2>
   <ol>
     <li>Nos itens, abre o <strong>Postcard Book</strong> e escolhe um postal qualquer.</li>
@@ -57,7 +57,7 @@
     <li>Carrega outra vez em <strong>Connect</strong> no aparelho. O Coin Bag fica ativo na tua conta.</li>
   </ol>
 </section>
-<section class="prose">
+<section data-tab="Ajuda" class="prose">
   <h2>Não liga?</h2>
   <p>Se tens um autocatcher ligado (Go Plus +, Gotcha ou parecido), desliga-o primeiro: pode impedir a ligação.</p>
   <p class="note">Não é uma ferramenta oficial da Niantic nem da Nintendo. O protocolo foi descoberto por <a href="https://github.com/na-ji/pokemon-go-coin-bag">na-ji</a>. Código e instruções completas no <a href="https://github.com/TSGouveia/PoGo-Coin-Bag">GitHub</a>.</p>

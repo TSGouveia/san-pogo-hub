@@ -17,33 +17,33 @@
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="../"><i data-ball></i><div>San<span>Hub</span></div></a>
-  <nav aria-label="Principal"><a href="../#guias">Guias</a><a href="../#hoje">Hoje</a><a href="../#apps">Apps</a></nav>
+  <nav aria-label="Principal"><a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Início</a><a href="../#guias" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg>Guias</a><a href="../hoje/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Hoje</a></nav>
 </div></header>
-<main><div class="wrap">
-<h1>Quanto falta para a Mega chegar ao Max Level?</h1>
-<p class="lead">O nível sobe uma vez por dia sempre que megaevoluis o mesmo Pokémon. Também podes gastar Mega Energy para saltar o que falta.</p>
-<div class="calc">
+<main style="--c:#a78bfa"><div class="wrap">
+<header class="hero"><div><h1>Quanto falta para a Mega chegar ao Max Level?</h1>
+<p class="lead">O nível sobe uma vez por dia sempre que megaevoluis o mesmo Pokémon. Também podes gastar Mega Energy para saltar o que falta.</p></div><img src="../img/10034.webp" alt=""></header>
+<div class="calc" data-tab="Calcular">
   <div class="fields">
     <label>Vezes que já o megaevoluí<input type="number" id="times" min="1" max="30" value="1" inputmode="numeric"></label>
     <label>Custo da primeira megaevolução<select id="cost"><option value="1">100 ou 200 de energia</option><option value="2">300, 400 ou 7 500 de energia</option></select></label>
   </div>
   <div class="result" aria-live="polite" id="result"></div>
 </div>
-<section>
+<section data-tab="Níveis">
   <h2>O que muda em cada nível</h2>
   <div class="scroll"><table><thead><tr><th></th><th>Base</th><th>High</th><th>Max</th><th>Super Max</th></tr></thead><tbody>
     <tr><th>Megaevoluções</th><td>1</td><td>7</td><td><strong>30</strong></td><td>Só com energia</td></tr>
-    <tr><th>Descanso até ser grátis</th><td>7� dias</td><td>5� dias</td><td>3� dias</td><td><strong>24� horas</strong></td></tr>
+    <tr><th>Descanso até ser grátis</th><td>7� dias</td><td>5� dias</td><td>3� dias</td><td><strong>24� horas</strong></td></tr>
     <tr><th>Doces extra por captura</th><td>+1</td><td>+1</td><td>+2</td><td><strong>+3</strong></td></tr>
     <tr><th>Hipótese de Candy XL</th><td>–</td><td>+10%</td><td>+25%</td><td><strong>+30%</strong></td></tr>
     <tr><th>XP extra por captura</th><td>–</td><td>+50</td><td>+100</td><td><strong>+200</strong></td></tr>
   </tbody></table></div>
   <p class="note">Os bónus de captura valem para Pokémon do mesmo tipo da Mega que tens ativa. Os doces extra contam também para qualquer Pokémon apanhado em raids.</p>
 </section>
-<section class="prose">
+<section data-tab="Dicas" class="prose">
   <h2>Bom saber</h2>
   <ul>
-    <li>A Mega dura <strong>8� horas</strong> e só podes ter uma ativa de cada vez.</li>
+    <li>A Mega dura <strong>8� horas</strong> e só podes ter uma ativa de cada vez.</li>
     <li>Quanto mais avançado o descanso, menos energia custa voltar a megaevoluir. No fim, é grátis.</li>
     <li>Nas raids, a tua Mega dá aos outros treinadores <strong>+30% de dano</strong> nos ataques do tipo dela e +10% nos restantes, enquanto está em campo.</li>
     <li>Com um buddy da mesma família ganhas 5 de energia sempre que ele encontra um doce, depois de teres a Mega registada.</li>

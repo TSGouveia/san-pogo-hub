@@ -17,11 +17,11 @@
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="../"><i data-ball></i><div>San<span>Hub</span></div></a>
-  <nav aria-label="Principal"><a href="../#guias">Guias</a><a href="../#hoje">Hoje</a><a href="../#apps">Apps</a></nav>
+  <nav aria-label="Principal"><a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Início</a><a href="../#guias" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg>Guias</a><a href="../hoje/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Hoje</a></nav>
 </div></header>
-<main><div class="wrap">
-<h1>CP dos 100% nas raids de agora</h1>
-<p class="lead">Se o Pokémon que aparece no fim da raid tiver este CP, é perfeito (15/15/15). O segundo valor é para quando o clima lhe dá boost.</p>
+<main style="--c:#f87171"><div class="wrap">
+<header class="hero"><div><h1>CP dos 100% nas raids de agora</h1>
+<p class="lead">Se o Pokémon que aparece no fim da raid tiver este CP, é perfeito (15/15/15). O segundo valor é para quando o clima lhe dá boost.</p></div><img src="../img/150.webp" alt=""></header>
 <div id="list"><p class="state">A carregar as raids…</p></div>
 <section class="prose">
   <h2>Como ler a tabela</h2>
@@ -42,12 +42,14 @@
 <script>
 gameData('raids').then(d => {
   const groups = new Map();
+  const tab = t => (/^Shadow/.test(t) ? 'Shadow' : /^[13]-/.test(t) ? '1 e 3★' : tierName(t).replace(' estrelas', '★'));
   activeRaids(d).forEach(b => groups.set(b.tier, [...(groups.get(b.tier) || []), b]));
-  $('#list').innerHTML = groups.size ? [...groups].map(([tier, l]) => `<section><h2>${esc(tierName(tier))}</h2><div class="scroll"><table>
+  $('#list').innerHTML = groups.size ? [...groups].map(([tier, l]) => `<section data-tab="${esc(tab(tier))}"><h2>${esc(tierName(tier))}</h2><div class="scroll"><table>
     <thead><tr><th>Boss</th><th>100%</th><th>Com clima</th><th>Pessoas</th></tr></thead><tbody>${l.map(b => `<tr>
       <th><div class="boss-cell"><img src="${esc(b.image)}" alt="" loading="lazy"><div>${esc(bossName(b.name))}${b.endDate ? `<small>até ${shortDay(date(b.endDate))}</small>` : ''}</div></div></th>
       <td><strong>${b.combatPower.normal.max}</strong></td><td><strong>${b.combatPower.boosted.max}</strong></td>
       <td>${trainers(b) ?? '–'}</td></tr>`).join('')}</tbody></table></div></section>`).join('') : '<p class="state">Não há raids listadas neste momento.</p>';
+  makeTabs();
 }).catch(() => { $('#list').innerHTML = '<p class="state">Não deu para carregar as raids. Tenta outra vez daqui a pouco.</p>'; });
 </script>
 </body>
