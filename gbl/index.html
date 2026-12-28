@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-PT" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quantas vitórias faltam para subir de rank na GBL</title>
+<meta name="description" content="Calcula as vitórias, batalhas e dias que te faltam até ao rank 20 da GO Battle League.">
+<meta property="og:title" content="Quantas vitórias faltam para subir de rank na GBL">
+<meta property="og:description" content="Calcula as vitórias, batalhas e dias que te faltam até ao rank 20 da GO Battle League.">
+<meta name="theme-color" content="#0a1120">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23111b2e' stroke='%2310b981' stroke-width='8'/%3E%3Cpath d='M4 50 H96' stroke='%2310b981' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='18' fill='%23111b2e' stroke='%2310b981' stroke-width='8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../hub.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../"><i data-ball></i><div>San<span>Hub</span></div></a>
+  <nav aria-label="Principal"><a href="../#guias">Guias</a><a href="../#hoje">Hoje</a><a href="../#apps">Apps</a></nav>
+</div></header>
+<main><div class="wrap">
+<h1>Quantas vitórias faltam para subir de rank?</h1>
+<p class="lead">Até ao rank 20 há ranks que pedem vitórias e ranks que só pedem batalhas feitas, mesmo que as percas.</p>
+
+<div class="calc">
+  <div class="fields">
+    <div class="pair">
+      <label>Estou no rank<select id="from"></select></label>
+      <label>Quero chegar ao<select id="to"></select></label>
+    </div>
+    <label><span id="doneLabel">Já feitas neste rank</span><input type="number" id="done" min="0" value="0" inputmode="numeric"></label>
+    <label><span>Ganho <output id="rateOut"></output> das batalhas</span><input type="range" id="rate" min="20" max="90" step="5" value="50"></label>
+    <label><span>Faço <output id="setsOut"></output> por dia</span><input type="range" id="sets" min="1" max="5" value="5"></label>
+  </div>
+  <div class="result" aria-live="polite" id="result"></div>
+</div>
+
+<section>
+  <h2>O que pede cada rank</h2>
+  <div class="scroll"><table><thead><tr><th>Para chegar ao</th><th>Precisas de</th><th>Vitórias desde o rank 1</th></tr></thead><tbody id="ranks"></tbody></table></div>
+  <p class="note" id="source"></p>
+</section>
+
+<section id="tiersBox">
+  <h2>Depois do rank 20</h2>
+  <p>Aqui deixa de haver contas de vitórias. O jogo mostra-te um rating que sobe quando ganhas e desce quando perdes, e os ranks seguintes dependem dele. Depois de chegares a um rank, já não o perdes até ao fim da temporada.</p>
+  <div class="scroll" style="margin-top:1rem"><table><thead><tr><th>Rank</th><th>Rating</th></tr></thead><tbody id="tiers"></tbody></table></div>
+</section>
+
+<section id="seasonBox" hidden>
+  <h2>Ligas desta temporada</h2>
+  <div class="scroll"><table class="left"><thead><tr><th>Semana</th><th>Ligas</th></tr></thead><tbody id="weeks"></tbody></table></div>
+  <p class="note">As ligas mudam às 21:00 de Portugal continental.</p>
+</section>
+
+<section class="prose">
+  <h2>Bom saber</h2>
+  <ul>
+    <li>Um set são 5 batalhas e podes fazer <strong>5 sets por dia</strong>. Em alguns dias especiais o limite sobe.</li>
+    <li>No início de cada temporada toda a gente volta ao rank 1.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Outros guias</h2>
+  <div class="more" id="more" data-here="gbl"></div>
+</section>
+</div></main>
+<footer><div class="wrap"><p>Feito por @LazySan para a comunidade. Página de fãs, sem ligação à Niantic, à Scopely ou à The Pokémon Company.</p></div></footer>
+<script src="../hub.js"></script>
+<script>
+let gbl;
+const pt = s => s.win ? `<strong>${plural(s.n, 'vitória', 'vitórias')}</strong>` : plural(s.n, 'batalha', 'batalhas');
+
+function update() {
+  const { steps, season } = gbl;
+  const from = +$('#from').value;
+  let to = +$('#to').value;
+  if (to <= from) { to = from + 1; $('#to').value = to; }
+  [...$('#to').options].forEach(o => { o.disabled = +o.value <= from; });
+  const rate = $('#rate').value / 100, sets = +$('#sets').value;
+  $('#rateOut').textContent = `${$('#rate').value}%`;
+  $('#setsOut').textContent = plural(sets, 'set', 'sets');
+
+  const path = steps.filter(s => s.rank > from && s.rank <= to).map(s => ({ ...s }));
+  const first = path[0];
+  $('#doneLabel').textContent = first.win ? 'Vitórias já feitas neste rank' : 'Batalhas já feitas neste rank';
+  $('#done').max = first.n - 1;
+  const done = clamp($('#done').value, 0, first.n - 1);
+  if ($('#done').value !== '' && +$('#done').value !== done) $('#done').value = done;
+  first.n -= done;
+
+  const wins = sumWins(path), only = path.reduce((a, s) => a + (s.win ? 0 : s.n), 0);
+  const battles = Math.ceil(only + wins / rate), days = Math.ceil(battles / (sets * 5));
+  let msg = wins ? `<div class="big">${num(wins)} <small>${wins === 1 ? 'vitória' : 'vitórias'}</small></div>` : `<div class="big">${num(only)} <small>${only === 1 ? 'batalha' : 'batalhas'}</small></div>`;
+  msg += !wins ? '<p>Aqui não precisas de ganhar nenhuma, basta jogá-las.</p>' : `<p>${only ? `Mais <strong>${plural(only, 'batalha', 'batalhas')}</strong> em que o resultado não interessa. ` : ''}A ganhar ${$('#rate').value}%, são cerca de <strong>${plural(battles, 'batalha', 'batalhas')}</strong> ao todo.</p>`;
+  msg += `<p>A ${plural(sets, 'set', 'sets')} por dia demoras cerca de <strong>${plural(days, 'dia', 'dias')}</strong>.`;
+  if (season && season.end) {
+    const left = Math.floor((new Date(season.end + 'T21:00:00Z') - new Date()) / 864e5);
+    if (left >= 0) msg += days <= left ? ` A temporada acaba daqui a ${plural(left, 'dia', 'dias')}, por isso dá tempo.` : ` A temporada acaba daqui a ${plural(left, 'dia', 'dias')}: a este ritmo não chega.`;
+  }
+  $('#result').innerHTML = msg + '</p>';
+  document.querySelectorAll('#ranks tr').forEach(tr => tr.classList.toggle('on', path.length < steps.length && +tr.dataset.r > from && +tr.dataset.r <= to));
+}
+
+loadGbl().then(g => {
+  gbl = g;
+  const last = g.steps[g.steps.length - 1].rank, opt = r => `<option value="${r}">Rank ${r}</option>`;
+  $('#from').innerHTML = [1, ...g.steps.map(s => s.rank)].filter(r => r < last).map(opt).join('');
+  $('#to').innerHTML = g.steps.map(s => opt(s.rank)).join('');
+  $('#to').value = last;
+  let total = 0;
+  $('#ranks').innerHTML = g.steps.map(s => { total += s.win ? s.n : 0; return `<tr data-r="${s.rank}"><th>Rank ${s.rank}</th><td>${pt(s)}</td><td>${total}</td></tr>`; }).join('');
+  $('#tiers').innerHTML = g.tiers.map(t => `<tr><th>${esc(t.name)}</th><td><strong>${num(t.rating)}</strong></td></tr>`).join('');
+  $('#tiersBox').hidden = !g.tiers.length;
+  $('#source').textContent = g.live ? `Dados da temporada ${g.season.season}, atualizados automaticamente.` : 'Não deu para carregar a temporada atual. Estes são os valores da temporada 29.';
+  if (g.live && (g.season.formats || []).length) {
+    const now = new Date(), at = d => new Date(d + 'T21:00:00Z');
+    $('#weeks').innerHTML = g.season.formats.filter(f => at(f.end) > now).map(f => `<tr class="${at(f.start) <= now ? 'on' : ''}"><th>${shortDay(at(f.start))} a ${shortDay(at(f.end))}</th><td>${f.leagues.map(esc).join('<br>')}</td></tr>`).join('');
+    $('#seasonBox').hidden = !$('#weeks').innerHTML;
+  }
+  ['from', 'to', 'done', 'rate', 'sets'].forEach(id => $('#' + id).addEventListener('input', () => { if (id === 'from') $('#done').value = 0; update(); }));
+  update();
+});
+</script>
+</body>
+</html>

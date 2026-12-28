@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-PT" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CP dos 100% nas raids de agora</title>
+<meta name="description" content="Bosses que estão nas raids, CP de um Pokémon perfeito com e sem clima, e quantos treinadores levar.">
+<meta property="og:title" content="CP dos 100% nas raids de agora">
+<meta property="og:description" content="Bosses que estão nas raids, CP de um Pokémon perfeito com e sem clima, e quantos treinadores levar.">
+<meta name="theme-color" content="#0a1120">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23111b2e' stroke='%2310b981' stroke-width='8'/%3E%3Cpath d='M4 50 H96' stroke='%2310b981' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='18' fill='%23111b2e' stroke='%2310b981' stroke-width='8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../hub.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../"><i data-ball></i><div>San<span>Hub</span></div></a>
+  <nav aria-label="Principal"><a href="../#guias">Guias</a><a href="../#hoje">Hoje</a><a href="../#apps">Apps</a></nav>
+</div></header>
+<main><div class="wrap">
+<h1>CP dos 100% nas raids de agora</h1>
+<p class="lead">Se o Pokémon que aparece no fim da raid tiver este CP, é perfeito (15/15/15). O segundo valor é para quando o clima lhe dá boost.</p>
+<div id="list"><p class="state">A carregar as raids…</p></div>
+<section class="prose">
+  <h2>Como ler a tabela</h2>
+  <ul>
+    <li><strong>100%</strong>: CP no nível 20. <strong>Com clima</strong>: CP no nível 25, quando o tempo no jogo favorece o tipo do Pokémon.</li>
+    <li><strong>Pessoas</strong>: o mínimo com bons counters bem evoluídos, segundo o PokéBattler. Se o grupo for casual, leva mais dois ou três.</li>
+    <li>Não sabes que tipo usar? Vê no <a href="../tipos/">guia de tipos</a>. Para saber quais destes te faltam, abre o <a href="https://san-pogodex.vercel.app/">SanDex</a>.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Outros guias</h2>
+  <div class="more" id="more" data-here="raids"></div>
+</section>
+</div></main>
+<footer><div class="wrap"><p>Feito por @LazySan para a comunidade. Página de fãs, sem ligação à Niantic, à Scopely ou à The Pokémon Company.</p></div></footer>
+<script src="../hub.js"></script>
+<script>
+gameData('raids').then(d => {
+  const groups = new Map();
+  activeRaids(d).forEach(b => groups.set(b.tier, [...(groups.get(b.tier) || []), b]));
+  $('#list').innerHTML = groups.size ? [...groups].map(([tier, l]) => `<section><h2>${esc(tierName(tier))}</h2><div class="scroll"><table>
+    <thead><tr><th>Boss</th><th>100%</th><th>Com clima</th><th>Pessoas</th></tr></thead><tbody>${l.map(b => `<tr>
+      <th><div class="boss-cell"><img src="${esc(b.image)}" alt="" loading="lazy"><div>${esc(bossName(b.name))}${b.endDate ? `<small>até ${shortDay(date(b.endDate))}</small>` : ''}</div></div></th>
+      <td><strong>${b.combatPower.normal.max}</strong></td><td><strong>${b.combatPower.boosted.max}</strong></td>
+      <td>${trainers(b) ?? '–'}</td></tr>`).join('')}</tbody></table></div></section>`).join('') : '<p class="state">Não há raids listadas neste momento.</p>';
+}).catch(() => { $('#list').innerHTML = '<p class="state">Não deu para carregar as raids. Tenta outra vez daqui a pouco.</p>'; });
+</script>
+</body>
+</html>

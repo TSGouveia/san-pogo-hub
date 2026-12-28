@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-PT" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quanto XP falta para subir de nível no Pokémon GO</title>
+<meta name="description" content="XP de todos os níveis até ao 80, tarefas do 71 ao 80 e uma calculadora para saberes quanto te falta.">
+<meta property="og:title" content="Quanto XP falta para subir de nível no Pokémon GO">
+<meta property="og:description" content="XP de todos os níveis até ao 80, tarefas do 71 ao 80 e uma calculadora para saberes quanto te falta.">
+<meta name="theme-color" content="#0a1120">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23111b2e' stroke='%2310b981' stroke-width='8'/%3E%3Cpath d='M4 50 H96' stroke='%2310b981' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='18' fill='%23111b2e' stroke='%2310b981' stroke-width='8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../hub.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../"><i data-ball></i><div>San<span>Hub</span></div></a>
+  <nav aria-label="Principal"><a href="../#guias">Guias</a><a href="../#hoje">Hoje</a><a href="../#apps">Apps</a></nav>
+</div></header>
+<main><div class="wrap">
+<h1>Quanto XP falta para o próximo nível?</h1>
+<p class="lead">Até ao 70 só precisas de XP. Do 71 ao 80 também tens de fazer as tarefas de cada nível.</p>
+<div class="calc">
+  <div class="fields">
+    <div class="pair">
+      <label>Nível atual<input type="number" id="lv" min="1" max="79" value="40" inputmode="numeric"></label>
+      <label>Objetivo<input type="number" id="goal" min="2" max="80" value="50" inputmode="numeric"></label>
+    </div>
+    <label>XP já feito neste nível<input type="number" id="have" min="0" value="0" inputmode="numeric"></label>
+    <label>XP que faço por dia<input type="number" id="daily" min="0" step="1000" value="50000" inputmode="numeric"></label>
+  </div>
+  <div class="result" aria-live="polite" id="result"></div>
+</div>
+<section>
+  <h2>Níveis redondos</h2>
+  <div class="scroll"><table><thead><tr><th>Nível</th><th>XP total</th><th>Desde o anterior</th></tr></thead><tbody id="mile"></tbody></table></div>
+  <details><summary>Ver todos os níveis, do 1 ao 80</summary><div class="scroll"><table><thead><tr><th>Nível</th><th>XP para subir</th><th>XP total</th></tr></thead><tbody id="all"></tbody></table></div></details>
+</section>
+<section>
+  <h2>Tarefas do 71 ao 80</h2>
+  <div class="scroll"><table class="left"><thead><tr><th>Nível</th><th>Tarefas</th></tr></thead><tbody>
+    <tr><th>71</th><td>15 medalhas de platina<br>Dar power up 20 vezes a Lendários ou Míticos<br>999 Nice Throws<br>Apanhar 100 Pokémon num só dia</td></tr>
+    <tr><th>72</th><td>20 medalhas de platina<br>Seguir uma Route 7 dias seguidos<br>200 Charged Attacks supereficazes<br>Ganhar 1 000 000 de Stardust</td></tr>
+    <tr><th>73</th><td>25 medalhas de platina<br>Purificar 100 Shadow<br>Levar 3 Pokémon ao CP máximo<br>Ganhar 30 raids</td></tr>
+    <tr><th>74</th><td>30 medalhas de platina<br>Subir Max Moves 20 vezes<br>Andar 200 km<br>250 tarefas de Field Research</td></tr>
+    <tr><th>75</th><td>34 medalhas de platina<br>Chocar 75 ovos<br>999 Great Throws<br>Enviar 500 presentes</td></tr>
+    <tr><th>76</th><td>38 medalhas de platina<br>Derrotar 100 Grunts da Team GO Rocket<br>Andar 300 km<br>Apanhar 200 Pokémon num só dia</td></tr>
+    <tr><th>77</th><td>41 medalhas de platina<br>Levar 7 Pokémon ao CP máximo<br>Ganhar 100 Max Battles<br>10 trocas com Pokémon apanhados a 300 km ou mais</td></tr>
+    <tr><th>78</th><td>44 medalhas de platina<br>400 corações com o buddy<br>Andar 400 km<br>500 tarefas de Field Research</td></tr>
+    <tr><th>79</th><td>47 medalhas de platina<br>Derrotar 30 vezes um líder da Team GO Rocket<br>Chocar 100 ovos<br>Receber 50 Lucky em trocas</td></tr>
+    <tr><th>80</th><td>50 medalhas de platina<br>Ganhar 80 batalhas na GBL<br>999 Excellent Throws<br>Ganhar 80 raids</td></tr>
+  </tbody></table></div>
+</section>
+<section class="prose">
+  <h2>De onde vem muito XP</h2>
+  <ul>
+    <li><strong>Best Friends: 100 000 XP</strong>, ou 200 000 com Lucky Egg. Combina a hora com o amigo antes de abrir o presente. Vê o <a href="../amizade/">guia de amizade</a>.</li>
+    <li><strong>Daily Adventure Egg: 10 000 XP</strong> por dia, grátis a partir do nível 15. Choca ao fim de 1 km.</li>
+    <li><strong>Weekly Challenge: 20 000 XP</strong> por semana, feito em grupo.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Outros guias</h2>
+  <div class="more" id="more" data-here="niveis"></div>
+</section>
+</div></main>
+<footer><div class="wrap"><p>Feito por @LazySan para a comunidade. Página de fãs, sem ligação à Niantic, à Scopely ou à The Pokémon Company.</p></div></footer>
+<script src="../hub.js"></script>
+<script>
+// XP total para chegar a cada nível (índice 0 = nível 1)
+const XP = [0,2500,5500,9000,13000,18000,24000,31000,39000,48000,58000,70000,84000,100000,118000,139000,163500,191500,223000,258000,300000,349000,405000,468000,538000,621000,717000,826000,948000,1083000,1241000,1422000,1626000,1853000,2103000,2393000,2723000,3093000,3503000,3953000,4473000,5063000,5723000,6453000,7253000,8153000,9153000,10253000,11453000,12753000,14193000,15773000,17493000,19353000,21353000,23553000,25953000,28553000,31353000,34353000,37703000,41403000,45453000,49853000,54603000,59853000,65603000,71853000,78603000,85853000,93853000,102603000,112103000,122353000,133353000,145353000,158353000,172353000,187353000,203353000];
+$('#mile').innerHTML = [10, 20, 30, 40, 50, 60, 70, 80].map((l, i) => `<tr><th>${l}</th><td><strong>${num(XP[l - 1])}</strong></td><td>${num(XP[l - 1] - (i ? XP[l - 11] : 0))}</td></tr>`).join('');
+$('#all').innerHTML = XP.map((x, i) => `<tr><th>${i + 1}</th><td>${i ? num(x - XP[i - 1]) : '–'}</td><td><strong>${num(x)}</strong></td></tr>`).join('');
+function update() {
+  const lv = clamp($('#lv').value, 1, 79), goal = clamp($('#goal').value, lv + 1, 80);
+  const have = clamp($('#have').value, 0, Infinity), daily = clamp($('#daily').value, 0, Infinity);
+  const left = Math.max(0, XP[goal - 1] - XP[lv - 1] - have);
+  let h = `<p>Do nível ${lv} ao ${goal} faltam</p><div class="big">${num(left)} <small>XP</small></div>`;
+  if (left && daily) { const d = Math.ceil(left / daily); h += `<p>A ${num(daily)} por dia demoras <strong>${plural(d, 'dia', 'dias')}</strong>${d < 3650 ? `, ou seja, até ${longDay(inDays(d))}` : ''}.</p>`; }
+  if (left && left <= 2e7) h += `<p>É o mesmo que ${plural(Math.ceil(left / 200000), 'amigo a chegar', 'amigos a chegarem')} a Best Friends com Lucky Egg.</p>`;
+  if (goal > 70) h += '<p>Conta também com as tarefas dos níveis a partir do 71.</p>';
+  $('#result').innerHTML = h;
+}
+['lv', 'goal', 'have', 'daily'].forEach(id => $('#' + id).addEventListener('input', update));
+update();
+</script>
+</body>
+</html>

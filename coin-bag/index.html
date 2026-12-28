@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-PT" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PoGo Coin Bag: apanhar Gimmighoul sem Switch</title>
+<meta name="description" content="Ativa o Coin Bag do Pokémon GO todos os dias com o PC, um segundo telemóvel, um relógio ou um ESP32.">
+<meta property="og:title" content="PoGo Coin Bag: apanhar Gimmighoul sem Switch">
+<meta property="og:description" content="Ativa o Coin Bag do Pokémon GO todos os dias com o PC, um segundo telemóvel, um relógio ou um ESP32.">
+<meta name="theme-color" content="#0a1120">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23111b2e' stroke='%2310b981' stroke-width='8'/%3E%3Cpath d='M4 50 H96' stroke='%2310b981' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='18' fill='%23111b2e' stroke='%2310b981' stroke-width='8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../hub.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../"><i data-ball></i><div>San<span>Hub</span></div></a>
+  <nav aria-label="Principal"><a href="../#guias">Guias</a><a href="../#hoje">Hoje</a><a href="../#apps">Apps</a></nav>
+</div></header>
+<main><div class="wrap">
+<h1>Gimmighoul todos os dias, sem Switch</h1>
+<p class="lead">O Coin Bag costuma precisar de uma Nintendo Switch com Scarlet ou Violet. Com o PoGo Coin Bag, um PC, outro telemóvel, um relógio ou um ESP32 faz esse papel.</p>
+<section class="prose">
+  <h2>O que ganhas</h2>
+  <ul>
+    <li>Um incenso de 30 minutos que atrai <strong>Gimmighoul</strong>.</li>
+    <li>Moedas de Gimmighoul. Precisas de <strong>999</strong> para evoluir para Gholdengo.</li>
+    <li>Um <strong>Golden Lure Module</strong> por cada 5 postais enviados.</li>
+  </ul>
+</section>
+<section>
+  <h2>1. Escolhe o aparelho</h2>
+  <div>
+    <div class="code"><div><b>Browser no PC ou Mac</b><small>Bluetooth e Chrome, Edge ou Opera. Não instalas nada.</small></div><a class="btn main" href="https://na-ji.github.io/pokemon-go-coin-bag/">Abrir</a></div>
+    <div class="code"><div><b>App para Windows</b><small>Windows 10 ou 11 com Bluetooth</small></div><a class="btn" href="https://github.com/TSGouveia/PoGo-Coin-Bag/releases/download/windows-v1.0.0/PoGoCoinBag.exe">Descarregar</a></div>
+    <div class="code"><div><b>Outro telemóvel Android</b><small>Um segundo telemóvel ou tablet, não aquele onde jogas</small></div><a class="btn" href="https://github.com/TSGouveia/PoGo-Coin-Bag/releases/download/android-v1.0.0/pogo-coin-bag-android.apk">Descarregar</a></div>
+    <div class="code"><div><b>Relógio Wear OS</b><small>Galaxy Watch 4 ou mais recente, Pixel Watch. Instala-se por ADB ou Wear Installer.</small></div><a class="btn" href="https://github.com/TSGouveia/PoGo-Coin-Bag/releases/download/wear-os-v1.0.0/pogo-coin-bag-wearos.apk">Descarregar</a></div>
+    <div class="code"><div><b>ESP32</b><small>Uma placa ESP32 e o Arduino IDE para a programar</small></div><a class="btn" href="https://github.com/TSGouveia/PoGo-Coin-Bag/releases/download/esp32-v1.0.0/esp32_pogo_coin_bag.zip">Descarregar</a></div>
+  </div>
+</section>
+<section class="prose">
+  <h2>2. Liga o jogo ao aparelho (só na primeira vez)</h2>
+  <ol>
+    <li>No Pokémon GO, abre a Poké Ball e entra em <strong>Settings</strong>.</li>
+    <li>Vai a <strong>Connected Devices and Services</strong> e escolhe <strong>Nintendo Switch</strong>.</li>
+    <li>Toca em <strong>Connect to Nintendo Switch</strong>. O jogo começa à procura.</li>
+    <li>No aparelho, carrega em <strong>Connect</strong> (na app de Windows chama-se <strong>Conectar e Receber</strong>). O ESP32 liga-se sozinho.</li>
+  </ol>
+</section>
+<section class="prose">
+  <h2>3. Envia um postal por dia</h2>
+  <ol>
+    <li>Nos itens, abre o <strong>Postcard Book</strong> e escolhe um postal qualquer.</li>
+    <li>No menu, em baixo à direita, escolhe <strong>Send to Nintendo Switch</strong>.</li>
+    <li>Carrega outra vez em <strong>Connect</strong> no aparelho. O Coin Bag fica ativo na tua conta.</li>
+  </ol>
+</section>
+<section class="prose">
+  <h2>Não liga?</h2>
+  <p>Se tens um autocatcher ligado (Go Plus +, Gotcha ou parecido), desliga-o primeiro: pode impedir a ligação.</p>
+  <p class="note">Não é uma ferramenta oficial da Niantic nem da Nintendo. O protocolo foi descoberto por <a href="https://github.com/na-ji/pokemon-go-coin-bag">na-ji</a>. Código e instruções completas no <a href="https://github.com/TSGouveia/PoGo-Coin-Bag">GitHub</a>.</p>
+</section>
+
+<section>
+  <h2>Outros guias</h2>
+  <div class="more" id="more" data-here="coin-bag"></div>
+</section>
+</div></main>
+<footer><div class="wrap"><p>Feito por @LazySan para a comunidade. Página de fãs, sem ligação à Niantic, à Scopely ou à The Pokémon Company.</p></div></footer>
+<script src="../hub.js"></script>
+</body>
+</html>

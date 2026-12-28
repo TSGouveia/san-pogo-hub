@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-PT" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Níveis de amizade no Pokémon GO: dias, XP e bónus</title>
+<meta name="description" content="Quantos dias faltam para Best Friends e Forever Friends, quanto XP dá e que bónus tens nas raids.">
+<meta property="og:title" content="Níveis de amizade no Pokémon GO: dias, XP e bónus">
+<meta property="og:description" content="Quantos dias faltam para Best Friends e Forever Friends, quanto XP dá e que bónus tens nas raids.">
+<meta name="theme-color" content="#0a1120">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23111b2e' stroke='%2310b981' stroke-width='8'/%3E%3Cpath d='M4 50 H96' stroke='%2310b981' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='18' fill='%23111b2e' stroke='%2310b981' stroke-width='8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../hub.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../"><i data-ball></i><div>San<span>Hub</span></div></a>
+  <nav aria-label="Principal"><a href="../#guias">Guias</a><a href="../#hoje">Hoje</a><a href="../#apps">Apps</a></nav>
+</div></header>
+<main><div class="wrap">
+<h1>Quando é que passamos a Best Friends?</h1>
+<p class="lead">Ganhas no máximo 1 ponto por dia com cada amigo. Mete os pontos que já têm e vê as datas.</p>
+<div class="calc">
+  <div class="fields">
+    <label>Dias (pontos) que já temos<input type="number" id="pts" min="0" max="179" value="0" inputmode="numeric"></label>
+    <label>Fazemos juntos o Weekly Challenge?<select id="weekly"><option value="0">Não</option><option value="7">Sim, até mais 7 pontos por semana</option></select></label>
+  </div>
+  <div class="result" aria-live="polite" id="result"></div>
+</div>
+<section>
+  <h2>O que ganhas em cada nível</h2>
+  <div class="scroll"><table class="tight"><thead><tr><th>Friends</th><th>Dias</th><th>XP</th><th>Com Lucky Egg</th><th>Dano em raids</th><th>Bolas extra</th></tr></thead><tbody>
+    <tr><th>Good</th><td>1</td><td>3 000</td><td><strong>6 000</strong></td><td>+3%</td><td>0</td></tr>
+    <tr><th>Great</th><td>7</td><td>10 000</td><td><strong>20 000</strong></td><td>+5%</td><td>1</td></tr>
+    <tr><th>Ultra</th><td>30</td><td>50 000</td><td><strong>100 000</strong></td><td>+7%</td><td>2</td></tr>
+    <tr><th>Best</th><td>90</td><td>100 000</td><td><strong>200 000</strong></td><td>+10%</td><td>4</td></tr>
+    <tr><th>Forever</th><td>180</td><td>–</td><td>–</td><td>+12%</td><td>4</td></tr>
+  </tbody></table></div>
+  <p class="note">Forever Friends também dá XP, mas o valor ainda não está confirmado. Este nível desbloqueia uma troca à distância e podes repeti-lo a cada 90 pontos.</p>
+</section>
+<section class="prose">
+  <h2>Como ganhar o ponto do dia</h2>
+  <ul>
+    <li>Um dos dois abre um presente do outro. Basta um abrir.</li>
+    <li>Também conta trocar, batalhar um contra o outro ou fazer uma raid ou um ginásio juntos.</li>
+    <li>Quando faltar <strong>1 dia</strong> para Ultra ou Best Friends, combinem uma hora e liguem os dois um Lucky Egg antes de abrir o presente.</li>
+    <li>Podes enviar 100 presentes e abrir 30 por dia, fora de eventos.</li>
+  </ul>
+</section>
+<section>
+  <h2>Precisas de mais amigos?</h2>
+  <p>No SanFriends tens os QR codes dos treinadores da comunidade, prontos a adicionar.</p>
+  <p style="margin-top:1rem"><a class="btn main" href="https://san-pogofriends.vercel.app/">Abrir o SanFriends</a></p>
+</section>
+
+<section>
+  <h2>Outros guias</h2>
+  <div class="more" id="more" data-here="amizade"></div>
+</section>
+</div></main>
+<footer><div class="wrap"><p>Feito por @LazySan para a comunidade. Página de fãs, sem ligação à Niantic, à Scopely ou à The Pokémon Company.</p></div></footer>
+<script src="../hub.js"></script>
+<script>
+const LEVELS = [['Good Friends', 1], ['Great Friends', 7], ['Ultra Friends', 30], ['Best Friends', 90], ['Forever Friends', 180]];
+function update() {
+  const pts = clamp($('#pts').value, 0, 179), perDay = 1 + $('#weekly').value / 7;
+  const next = LEVELS.filter(l => l[1] > pts), days = l => Math.ceil((l[1] - pts) / perDay);
+  const main = next.find(l => l[1] >= 90);
+  $('#result').innerHTML = `<div class="big">${num(days(main))} <small>${days(main) === 1 ? 'dia' : 'dias'}</small></div><p>até ${main[0]}, se não falharem nenhum dia.</p><ul class="rows">${next.map(l => `<li><span>${l[0]}</span><time>${longDay(inDays(days(l)))}</time></li>`).join('')}</ul>`;
+}
+['pts', 'weekly'].forEach(id => $('#' + id).addEventListener('input', update));
+update();
+</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-PT" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Níveis de Mega no Pokémon GO: energia, descanso e bónus</title>
+<meta name="description" content="Quantas vezes tens de megaevoluir, quanta Mega Energy custa saltar níveis e que bónus dá cada um.">
+<meta property="og:title" content="Níveis de Mega no Pokémon GO: energia, descanso e bónus">
+<meta property="og:description" content="Quantas vezes tens de megaevoluir, quanta Mega Energy custa saltar níveis e que bónus dá cada um.">
+<meta name="theme-color" content="#0a1120">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23111b2e' stroke='%2310b981' stroke-width='8'/%3E%3Cpath d='M4 50 H96' stroke='%2310b981' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='18' fill='%23111b2e' stroke='%2310b981' stroke-width='8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../hub.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../"><i data-ball></i><div>San<span>Hub</span></div></a>
+  <nav aria-label="Principal"><a href="../#guias">Guias</a><a href="../#hoje">Hoje</a><a href="../#apps">Apps</a></nav>
+</div></header>
+<main><div class="wrap">
+<h1>Quanto falta para a Mega chegar ao Max Level?</h1>
+<p class="lead">O nível sobe uma vez por dia sempre que megaevoluis o mesmo Pokémon. Também podes gastar Mega Energy para saltar o que falta.</p>
+<div class="calc">
+  <div class="fields">
+    <label>Vezes que já o megaevoluí<input type="number" id="times" min="1" max="30" value="1" inputmode="numeric"></label>
+    <label>Custo da primeira megaevolução<select id="cost"><option value="1">100 ou 200 de energia</option><option value="2">300, 400 ou 7 500 de energia</option></select></label>
+  </div>
+  <div class="result" aria-live="polite" id="result"></div>
+</div>
+<section>
+  <h2>O que muda em cada nível</h2>
+  <div class="scroll"><table><thead><tr><th></th><th>Base</th><th>High</th><th>Max</th><th>Super Max</th></tr></thead><tbody>
+    <tr><th>Megaevoluções</th><td>1</td><td>7</td><td><strong>30</strong></td><td>Só com energia</td></tr>
+    <tr><th>Descanso até ser grátis</th><td>7� dias</td><td>5� dias</td><td>3� dias</td><td><strong>24� horas</strong></td></tr>
+    <tr><th>Doces extra por captura</th><td>+1</td><td>+1</td><td>+2</td><td><strong>+3</strong></td></tr>
+    <tr><th>Hipótese de Candy XL</th><td>–</td><td>+10%</td><td>+25%</td><td><strong>+30%</strong></td></tr>
+    <tr><th>XP extra por captura</th><td>–</td><td>+50</td><td>+100</td><td><strong>+200</strong></td></tr>
+  </tbody></table></div>
+  <p class="note">Os bónus de captura valem para Pokémon do mesmo tipo da Mega que tens ativa. Os doces extra contam também para qualquer Pokémon apanhado em raids.</p>
+</section>
+<section class="prose">
+  <h2>Bom saber</h2>
+  <ul>
+    <li>A Mega dura <strong>8� horas</strong> e só podes ter uma ativa de cada vez.</li>
+    <li>Quanto mais avançado o descanso, menos energia custa voltar a megaevoluir. No fim, é grátis.</li>
+    <li>Nas raids, a tua Mega dá aos outros treinadores <strong>+30% de dano</strong> nos ataques do tipo dela e +10% nos restantes, enquanto está em campo.</li>
+    <li>Com um buddy da mesma família ganhas 5 de energia sempre que ele encontra um doce, depois de teres a Mega registada.</li>
+    <li>O Super Max só existe para algumas espécies.</li>
+    <li>Se trocares o Pokémon, o nível de Mega volta ao início.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Outros guias</h2>
+  <div class="more" id="more" data-here="megas"></div>
+</section>
+</div></main>
+<footer><div class="wrap"><p>Feito por @LazySan para a comunidade. Página de fãs, sem ligação à Niantic, à Scopely ou à The Pokémon Company.</p></div></footer>
+<script src="../hub.js"></script>
+<script>
+// Energia para saltar o que falta: 80 por vez até ao High (7), 40 por vez até ao Max (30), a dobrar nas Megas mais caras
+function update() {
+  const t = clamp($('#times').value, 1, 30), k = +$('#cost').value;
+  const high = Math.max(0, 7 - t) * 80 * k, max = high + (30 - Math.max(7, t)) * 40 * k;
+  $('#result').innerHTML = (t < 30
+    ? `<div class="big">${30 - t} <small>${30 - t === 1 ? 'dia' : 'dias'}</small></div><p>a megaevoluir uma vez por dia, até ao Max Level.</p>`
+    : '<div class="big">Max Level</div><p>Já tens o máximo que se consegue só a megaevoluir.</p>')
+    + `<p>Para saltar já com Mega Energy:</p><ul class="rows">${[['High Level', high], ['Max Level', max], ['Super Max', max + 5000]].filter(x => x[1]).map(x => `<li><span>${x[0]}</span><strong>${num(x[1])}</strong></li>`).join('')}</ul>`;
+}
+['times', 'cost'].forEach(id => $('#' + id).addEventListener('input', update));
+update();
+</script>
+</body>
+</html>

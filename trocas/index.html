@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-PT" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quanto custa trocar no Pokémon GO e como conseguir Lucky</title>
+<meta name="description" content="Stardust por nível de amizade, trocas especiais, probabilidade de Lucky e doces por distância.">
+<meta property="og:title" content="Quanto custa trocar no Pokémon GO e como conseguir Lucky">
+<meta property="og:description" content="Stardust por nível de amizade, trocas especiais, probabilidade de Lucky e doces por distância.">
+<meta name="theme-color" content="#0a1120">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23111b2e' stroke='%2310b981' stroke-width='8'/%3E%3Cpath d='M4 50 H96' stroke='%2310b981' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='18' fill='%23111b2e' stroke='%2310b981' stroke-width='8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../hub.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../"><i data-ball></i><div>San<span>Hub</span></div></a>
+  <nav aria-label="Principal"><a href="../#guias">Guias</a><a href="../#hoje">Hoje</a><a href="../#apps">Apps</a></nav>
+</div></header>
+<main><div class="wrap">
+<h1>Quanto Stardust custa a troca?</h1>
+<p class="lead">Depende do vosso nível de amizade, do Pokémon e de já estar ou não na Pokédex de quem o recebe. Pagam os dois o mesmo.</p>
+<div class="calc">
+  <div class="fields">
+    <label>Somos<select id="fr"><option value="0">Good Friends</option><option value="1">Great Friends</option><option value="2">Ultra Friends</option><option value="3" selected>Best Friends</option><option value="3">Forever Friends</option></select></label>
+    <label>O Pokémon é<select id="kind"><option value="n">Normal</option><option value="p">Purificado</option><option value="s" selected>Shiny, Lendário, Ultra Beast ou Gigantamax</option></select></label>
+    <label>Quem o recebe já o tem na Pokédex?<select id="reg"><option value="1">Sim</option><option value="0" selected>Não</option></select></label>
+  </div>
+  <div class="result" aria-live="polite" id="result"></div>
+</div>
+<p class="note">Formas, trajes e shinies contam como entradas diferentes na Pokédex. Se os dois Pokémon tiverem custos diferentes, paga-se o mais alto. Há eventos com desconto.</p>
+<section>
+  <h2>Hipótese de sair Lucky</h2>
+  <div class="scroll"><table><thead><tr><th>Há quanto tempo tens o Pokémon</th><th>Lucky</th></tr></thead><tbody>
+    <tr><th>Menos de 1 ano</th><td>5%</td></tr><tr><th>1 a 2 anos</th><td>10%</td></tr><tr><th>Mais de 2 anos</th><td>25%</td></tr>
+    <tr><th>Desde 2021 ou antes</th><td><strong>Garantido</strong></td></tr>
+  </tbody></table></div>
+  <p class="note">O garantido vale até teres 55 Lucky feitos assim, e desde 29 de dezembro de 2026 às 18:00 (até lá são os de 2020 ou antes e o limite é 45). Basta um dos dois Pokémon ser antigo. As percentagens são medidas pela comunidade, não são oficiais.</p>
+</section>
+<section class="prose">
+  <h2>O que ganhas com um Lucky</h2>
+  <ul>
+    <li>Todos os IV ficam em <strong>12 ou mais</strong>.</li>
+    <li>Dar power up custa <strong>metade do Stardust</strong>.</li>
+    <li>Se passarem a <strong>Lucky Friends</strong>, a próxima troca entre vocês é Lucky de certeza. Pode acontecer na primeira interação do dia, a partir de Best Friends.</li>
+  </ul>
+</section>
+<section>
+  <h2>IV mínimo depois da troca</h2>
+  <p>Os IV são sorteados outra vez. Quanto melhor a amizade, mais alto é o mínimo de cada um.</p>
+  <div class="scroll" style="margin-top:1rem"><table><thead><tr><th>Good</th><th>Great</th><th>Ultra</th><th>Best</th><th>Lucky</th></tr></thead><tbody><tr><th>1</th><td>2</td><td>3</td><td>5</td><td><strong>12</strong></td></tr></tbody></table></div>
+</section>
+<section>
+  <h2>Doces por distância</h2>
+  <div class="scroll"><table><thead><tr><th>Distância entre as capturas</th><th>Doces</th><th>Hipótese de Candy XL</th></tr></thead><tbody>
+    <tr><th>Menos de 10 km</th><td>1</td><td>10%</td></tr><tr><th>10 a 100 km</th><td>2</td><td>25%</td></tr><tr><th>100 km ou mais</th><td><strong>3</strong></td><td><strong>100%</strong></td></tr>
+  </tbody></table></div>
+  <p class="note">O Candy XL só sai a partir do nível 31 de treinador.</p>
+</section>
+<section class="prose">
+  <h2>O que não dá para trocar</h2>
+  <ul>
+    <li>Shadow, Pokémon que já foram trocados e Míticos (menos Meltan e Melmetal).</li>
+    <li>O teu buddy atual, favoritos, Pokémon em ginásios e os que não têm a vida toda.</li>
+    <li>Megas ativas e Pokémon fundidos.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Outros guias</h2>
+  <div class="more" id="more" data-here="trocas"></div>
+</section>
+</div></main>
+<footer><div class="wrap"><p>Feito por @LazySan para a comunidade. Página de fãs, sem ligação à Niantic, à Scopely ou à The Pokémon Company.</p></div></footer>
+<script src="../hub.js"></script>
+<script>
+// Custos por nível: Good, Great, Ultra, Best (Forever é igual a Best)
+const NEW_NORMAL = [20000, 16000, 1600, 800], NEW_SPECIAL = [1000000, 800000, 80000, 40000];
+function update() {
+  const f = +$('#fr').value, kind = $('#kind').value, reg = $('#reg').value === '1';
+  const cost = kind === 's' ? (reg ? NEW_NORMAL : NEW_SPECIAL)[f] : reg ? 100 : NEW_NORMAL[f];
+  const special = kind !== 'n' || !reg;
+  let h = `<div class="big">${num(cost)} <small>de Stardust</small></div>`;
+  h += special ? '<p>É uma <strong>troca especial</strong>: só podes fazer uma por dia, tirando em alguns eventos.</p>' : '<p>É uma troca normal. Podes fazer até 100 por dia.</p>';
+  if (f < 3 && cost > 100) h += `<p>Se esperarem até Best Friends, fica por <strong>${num((kind === 's' && !reg ? NEW_SPECIAL : NEW_NORMAL)[3])}</strong>.</p>`;
+  $('#result').innerHTML = h;
+}
+['fr', 'kind', 'reg'].forEach(id => $('#' + id).addEventListener('input', update));
+update();
+</script>
+</body>
+</html>
